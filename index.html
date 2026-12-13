@@ -1,0 +1,140 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lakshmi Narasimha — Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="dark">
+  <header class="navbar">
+    <a href="#" class="brand">LN<span>.</span></a>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+      <button id="theme-toggle" type="button">Light Mode</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="about" class="hero">
+      <p class="eyebrow">AVAILABLE FOR INTERNSHIPS</p>
+      <h1>
+        Hi, I'm <span class="accent">Lakshmi Narasimha</span>.<br />
+        I build as a <span id="typing-text" class="typing"></span><span class="cursor">|</span>
+      </h1>
+      <p class="bio">Aspiring intern passionate about building clean, practical software and learning fast in real-world teams.</p>
+      <div class="hero-actions">
+        
+        <a href="#contact" class="btn btn-outline">Get in Touch</a>
+      </div>
+    </section>
+    <section id="skills" class="section">
+      <p class="eyebrow">CAPABILITIES</p>
+      <h2>Skills &amp; Tools</h2>
+      <div id="skills-grid" class="skills-grid"></div>
+    </section>
+    <section id="contact" class="section">
+      <p class="eyebrow">CONNECT</p>
+      <h2>Let's Work Together</h2>
+      <div class="contact-layout">
+        <div class="contact-info">
+          <p>Have an internship opportunity or project collaboration? Reach out below.</p>
+          <ul class="social-list">
+            <li><strong>Email:</strong> <a href="unarasimha205101@gmail.com">unarasimha205101@gmail.com</a></li>
+            <li><strong>GitHub:</strong> <a href="https://github.com/unarasimha205101-dev " target="_blank" rel="noopener noreferrer">Unarasimha205101-dev</a></li>
+            <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/uppari-lakshmi-narasimha-118a63321/" target="_blank" rel="noopener noreferrer">Uppari Lakshmi Narasimha-linkedin</a></li>
+          </ul>
+        </div>
+        <form id="contact-form" class="contact-form" novalidate>
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="Name" type="text" placeholder="Your name" />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="Email" type="email" placeholder="name@company.com" />
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="Message" rows="4" placeholder="Write your message..."></textarea>
+          </div>
+          <p id="form-feedback" class="form-feedback" aria-live="polite"></p>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; <span id="year"></span> Your Name</p>
+  </footer>
+
+  <script> 
+   // Animated Typing Effect
+const roles = ["Software Engineering Intern", "Frontend Developer", "Problem Solver"];
+let rIdx = 0, cIdx = 0, deleting = false;
+const typingEl = document.getElementById("typing-text");
+function typeLoop() {
+  if (!typingEl) return;
+  const word = roles[rIdx];
+  typingEl.textContent = word.slice(0, cIdx);
+  if (!deleting && cIdx < word.length) { cIdx++; setTimeout(typeLoop, 85); }
+  else if (deleting && cIdx > 0) { cIdx--; setTimeout(typeLoop, 45); }
+  else {
+    deleting = !deleting;
+    if (!deleting) rIdx = (rIdx + 1) % roles.length;
+    setTimeout(typeLoop, deleting ? 1200 : 350);
+  }
+}
+typeLoop();
+
+// Dark / Light Mode Toggle
+const themeBtn = document.getElementById("theme-toggle");
+if (themeBtn) {
+  themeBtn.addEventListener("click", () => {
+    const isDark = document.body.classList.toggle("dark");
+    themeBtn.textContent = isDark ? "Light Mode" : "Dark Mode";
+  });
+}
+
+// Skills Rendering
+const skillsGrid = document.getElementById("skills-grid");
+if (skillsGrid) {
+  const groups = [
+    { title: "Languages", items: ["HTML5", "CSS3", "JavaScript", "Java"] },
+    { title: "Frameworks", items: ["React", "Node.js"] },
+    { title: "Tools", items: ["Git & GitHub", "VS Code"] }
+  ];
+  skillsGrid.innerHTML = groups.map((g) => `
+    <div class="skill-box">
+      <h3>${g.title}</h3>
+      <div class="tags">${g.items.map((i) => `<span class="tag">${i}</span>`).join("")}</div>
+    </div>
+  `).join("");
+}
+
+// Contact Form Validation
+const form = document.getElementById("contact-form");
+const feedback = document.getElementById("form-feedback");
+if (form && feedback) {
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const msg = document.getElementById("message").value.trim();
+    feedback.className = "form-feedback";
+    if (name.length < 2) { feedback.textContent = "Enter at least 2 characters for your name."; feedback.classList.add("error"); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { feedback.textContent = "Enter a valid email address."; feedback.classList.add("error"); return; }
+    if (msg.length < 10) { feedback.textContent = "Message must be at least 10 characters."; feedback.classList.add("error"); return; }
+    feedback.textContent = "Thanks, " + name + "! Message validated.";
+    feedback.classList.add("success");
+    form.reset();
+  });
+}
+
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
